@@ -1,68 +1,44 @@
-#include <stdio;h>
-#include <stdint.h>
+`timescale 1ns/1ps
 
-int main() {
-    // Initialize a 32-bit unsigned register variable
-    register uint32_t A = 10;
-    printf("Initial value of A: %u\n\n", A);
+module tb_register_ops;
 
-    // --- Arithmetic Assignment Operators ---
-    
-    // Addition assignment
-    printf("Before += : %u\n", A);
-    A += 5; // Equivalent to A = A + 5
-    printf("After  += : %u\n\n", A);
+    // Declare a 32-bit register variable named A
+    reg [31:0] A;
 
-    // Subtraction assignment
-    printf("Before -= : %u\n", A);
-    A -= 3; // Equivalent to A = A - 3
-    printf("After  -= : %u\n\n", A);
+    initial begin
+        // Required for online waveform viewers (EPWave)
+        $dumpfile("dump.vcd"); 
+        $dumpvars(0, tb_register_ops); 
 
-    // Multiplication assignment
-    printf("Before *= : %u\n", A);
-    A *= 4; // Equivalent to A = A * 4
-    printf("After  *= : %u\n\n", A);
+        // Initialize A
+        A = 32'd10;
+        $display("Initial value of A: %0d\n", A);
+        #10; 
 
-    // Division assignment
-    printf("Before /= : %u\n", A);
-    A /= 2; // Equivalent to A = A / 2
-    printf("After  /= : %u\n\n", A);
+        // --- Arithmetic Operators ---
+        $display("Before += : %0d", A);
+        A = A + 32'd5; 
+        $display("After  += : %0d\n", A);
+        #10;
 
-    // Modulo assignment
-    printf("Before %%= : %u\n", A);
-    A %= 7; // Equivalent to A = A % 7
-    printf("After  %%= : %u\n\n", A);
+        $display("Before -= : %0d", A);
+        A = A - 32'd3;
+        $display("After  -= : %0d\n", A);
+        #10;
 
+        // --- Bit-wise Operators ---
+        $display("Before &= : %0d", A);
+        A = A & 32'd6;
+        $display("After  &= : %0d\n", A);
+        #10;
 
-    // --- Bit-wise Assignment Operators ---
-    
-    // Bitwise AND assignment
-    printf("Before &= : %u\n", A);
-    A &= 6; // Equivalent to A = A & 6
-    printf("After  &= : %u\n\n", A);
+        // --- Shift Operators ---
+        $display("Before << : %0d", A);
+        A = A << 2;
+        $display("After  << : %0d\n", A);
+        #10;
 
-    // Bitwise OR assignment
-    printf("Before |= : %u\n", A);
-    A |= 9; // Equivalent to A = A | 9
-    printf("After  |= : %u\n\n", A);
+        $finish; // End simulation
+    end
 
-    // Bitwise XOR assignment
-    printf("Before ^= : %u\n", A);
-    A ^= 3; // Equivalent to A = A ^ 3
-    printf("After  ^= : %u\n\n", A);
-
-
-    // --- Shift Assignment Operators ---
-    
-    // Left shift assignment
-    printf("Before <<=: %u\n", A);
-    A <<= 2; // Equivalent to A = A << 2
-    printf("After  <<=: %u\n\n", A);
-
-    // Right shift assignment
-    printf("Before >>=: %u\n", A);
-    A >>= 1; // Equivalent to A = A >> 1
-    printf("After  >>=: %u\n\n", A);
-
-    return 0;
-}
+endmodule
